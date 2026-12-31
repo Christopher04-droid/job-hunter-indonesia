@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Hunter Indonesia | Skill Pack AI untuk Pencari Kerja</title>
+  <meta name="description" content="Skill AI mandiri untuk pencari kerja Indonesia, Asia Tenggara, dan remote global. Terkunci pada fakta CV asli, tinggal taruh di folder kerja, langsung siap dipakai." />
+  <meta name="theme-color" content="#f7f8fa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,500&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-subtle: #f1f3f6;
+  --ink: #14181f;
+  --ink-secondary: #414b5c;
+  --ink-muted: #606a7b;
+  --border: #dfe3ea;
+  --border-strong: #c8cfd9;
+
+  --accent: #174e3e;
+  --accent-hover: #103b2e;
+  --accent-soft: #edf4f1;
+  --accent-border: #bfd4cb;
+  --accent-ink: #ffffff;
+
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sheet: 0 1px 2px rgba(20, 24, 31, 0.04), 0 12px 32px rgba(20, 24, 31, 0.06);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; overflow-x: hidden; }
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.62;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+img, video, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+::selection { background: #cfe3da; color: var(--ink); }
+
+.container { width: min(1140px, 92%); margin: 0 auto; }
+.icon {
+  width: 18px; height: 18px; flex-shrink: 0;
+  stroke: currentColor; fill: none; stroke-width: 1.9;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+code {
+  font-family: var(--font-mono);
+  font-size: 0.87em;
+  background: var(--surface-subtle);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.skip-link {
+  position: absolute; left: 16px; top: -60px; z-index: 200;
+  padding: 10px 16px; border-radius: var(--radius-sm);
+  background: var(--accent); color: #fff; font-weight: 600; text-decoration: none;
+  transition: top 0.2s;
+}
+.skip-link:focus { top: 16px; }
+
+.nav-wrap {
+  position: sticky; top: 0; z-index: 60;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  height: 68px; position: relative;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  text-decoration: none; color: var(--ink);
+  font-family: var(--font-serif); font-weight: 700; font-size: 1.12rem; letter-spacing: -0.015em;
+}
+.brand-mark {
+  width: 28px; height: 28px; border-radius: 6px;
+  display: grid; place-items: center;
+  background: var(--accent); color: #fff;
+}
+.brand-mark .icon { width: 15px; height: 15px; stroke-width: 2.2; }
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-links a {
+  text-decoration: none; color: var(--ink-secondary);
+  font-size: 0.9rem; font-weight: 500;
+  padding: 7px 12px; border-radius: var(--radius-sm);
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+.nav-links a:hover { color: var(--ink); background: var(--surface-subtle); }
+.nav-actions { display: flex; align-items: center; gap: 8px; }
+.menu-toggle {
+  display: none; width: 40px; height: 40px; border-radius: var(--radius-sm);
+  cursor: pointer; background: var(--surface); border: 1px solid var(--border); color: var(--ink);
+  align-items: center; justify-content: center;
+}
+.menu-toggle:hover { background: var(--surface-subtle); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: var(--radius-sm); font-weight: 600; text-decoration: none;
+  font-family: inherit; cursor: pointer; border: 1px solid transparent; white-space: nowrap;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.btn-sm { padding: 8px 16px; font-size: 0.875rem; }
+.btn-lg { padding: 13px 22px; font-size: 0.95rem; min-height: 48px; }
+.btn-block { width: 100%; }
+.btn-primary {
+  background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
+}
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-secondary {
+  background: var(--surface); color: var(--ink); border-color: var(--border-strong);
+}
+.btn-secondary:hover { background: var(--surface-subtle); border-color: var(--ink-muted); }
+.btn .icon { width: 17px; height: 17px; }
+
+.hero { padding: 72px 0 68px; border-bottom: 1px solid var(--border); background: var(--surface); }
+.hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 56px; align-items: center; }
+.hero-grid > * { min-width: 0; }
+.kicker {
+  display: inline-block; font-size: 0.82rem; font-weight: 600; color: var(--accent);
+  padding: 4px 10px; border-radius: 4px; background: var(--accent-soft);
+  border: 1px solid var(--accent-border); margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 4.2vw, 3.35rem);
+  font-weight: 700; line-height: 1.12; letter-spacing: -0.025em;
+  color: var(--ink); margin-bottom: 20px;
+}
+.hero-sub {
+  font-size: 1.04rem; color: var(--ink-secondary);
+  max-width: 540px; margin-bottom: 30px; line-height: 1.68;
+}
+.hero-sub strong { color: var(--ink); font-weight: 600; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+.trust-row {
+  display: flex; flex-wrap: wrap; gap: 18px;
+  padding-top: 22px; border-top: 1px solid var(--border);
+  font-size: 0.86rem; font-weight: 500; color: var(--ink-secondary);
+}
+.trust-row span { display: inline-flex; align-items: center; gap: 7px; }
+.trust-row .icon { width: 15px; height: 15px; color: var(--accent); stroke-width: 2.3; }
+
+.dossier {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sheet);
+  overflow: hidden;
+}
+.dossier-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 22px; border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+.dossier-label { font-size: 0.82rem; font-weight: 600; color: var(--ink); }
+.dossier-status {
+  font-size: 0.78rem; font-weight: 600; color: var(--accent);
+  background: var(--accent-soft); border: 1px solid var(--accent-border);
+  padding: 2px 9px; border-radius: 4px;
+}
+.dossier-body { padding: 22px; display: flex; flex-direction: column; gap: 18px; }
+.prompt-quote {
+  padding: 12px 15px; border-left: 2px solid var(--border-strong);
+  background: var(--bg); font-size: 0.9rem; color: var(--ink-secondary);
+}
+.prompt-quote span {
+  display: block; font-size: 0.75rem; font-weight: 600;
+  color: var(--ink-muted); margin-bottom: 4px;
+}
+.eval-block { display: flex; flex-direction: column; gap: 12px; }
+.eval-score-row {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding-bottom: 10px; border-bottom: 1px solid var(--border);
+}
+.eval-score-row strong {
+  font-family: var(--font-serif); font-size: 1.45rem; font-weight: 700; color: var(--ink);
+}
+.eval-score-row span { font-size: 0.84rem; font-weight: 600; color: var(--accent); }
+.score-bar { height: 6px; width: 100%; background: var(--surface-subtle); border-radius: 3px; overflow: hidden; }
+.score-bar span { display: block; height: 100%; width: 90%; background: var(--accent); }
+.eval-text { font-size: 0.9rem; color: var(--ink-secondary); line-height: 1.6; }
+.eval-text strong { color: var(--ink); font-weight: 600; }
+.eval-outputs { display: flex; flex-wrap: wrap; gap: 8px; }
+.eval-outputs span {
+  font-size: 0.8rem; font-weight: 500; color: var(--ink-secondary);
+  background: var(--surface-subtle); border: 1px solid var(--border);
+  padding: 4px 10px; border-radius: 4px;
+}
+.dossier-foot {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--border); background: var(--bg);
+}
+.dossier-foot div { padding: 13px 10px; text-align: center; }
+.dossier-foot div + div { border-left: 1px solid var(--border); }
+.dossier-foot strong { display: block; font-size: 0.95rem; font-weight: 700; color: var(--ink); line-height: 1.25; }
+.dossier-foot span { display: block; font-size: 0.78rem; color: var(--ink-muted); line-height: 1.25; margin-top: 3px; }
+
+.compat-strip { padding: 26px 0; border-bottom: 1px solid var(--border); background: var(--bg); }
+.compat-inner { display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
+.compat-label {
+  font-size: 0.84rem; font-weight: 600; color: var(--ink-muted); text-align: center;
+}
+.compat-marquee {
+  position: relative; overflow: hidden; width: 100%;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+.compat-track {
+  display: flex; width: max-content; gap: 14px;
+  animation: marquee-left 24s linear infinite;
+}
+.compat-marquee:hover .compat-track { animation-play-state: paused; }
+.compat-group { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+.compat-item {
+  display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+  font-size: 0.9rem; font-weight: 600; color: var(--ink);
+  padding: 9px 18px; border-radius: var(--radius-sm);
+  background: var(--surface); border: 1px solid var(--border);
+}
+.compat-logo { width: 22px; height: 22px; flex-shrink: 0; display: block; object-fit: contain; border-radius: 4px; }
+@keyframes marquee-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-50% - 7px)); }
+}
+
+.section { padding: 80px 0; border-bottom: 1px solid var(--border); }
+.section-alt { background: var(--surface); }
+.section-head { max-width: 660px; margin-bottom: 44px; }
+.section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+.section-tag {
+  display: inline-block; font-size: 0.82rem; font-weight: 600;
+  color: var(--accent); margin-bottom: 10px;
+}
+.section-head h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3vw, 2.35rem);
+  font-weight: 700; letter-spacing: -0.02em; line-height: 1.2;
+  color: var(--ink); margin-bottom: 12px;
+}
+.section-head p { color: var(--ink-secondary); font-size: 1rem; line-height: 1.65; }
+
+.spec-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface); overflow: hidden;
+}
+.spec-item {
+  padding: 30px 28px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.spec-item-wide { grid-column: span 2; background: var(--accent-soft); }
+.spec-item:nth-child(2),
+.spec-item:nth-child(5) { border-right: none; }
+.spec-item:nth-child(3),
+.spec-item:nth-child(4),
+.spec-item:nth-child(5) { border-bottom: none; }
+.spec-item h3 {
+  font-family: var(--font-serif); font-size: 1.18rem; font-weight: 600;
+  color: var(--ink); margin-bottom: 8px;
+}
+.spec-item-wide h3 { font-size: 1.32rem; color: var(--accent-hover); }
+.spec-item p { font-size: 0.94rem; color: var(--ink-secondary); line-height: 1.64; }
+.spec-item p strong { color: var(--ink); font-weight: 600; }
+
+.modes-list {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 0 48px;
+  border-top: 1px solid var(--border-strong);
+}
+.mode-row {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+  display: grid; grid-template-columns: 28px 1fr; gap: 14px; align-items: start;
+}
+.mode-index {
+  font-family: var(--font-mono); font-size: 0.85rem; font-weight: 500;
+  color: var(--ink-muted); padding-top: 3px;
+}
+.mode-row h3 {
+  font-family: var(--font-serif); font-size: 1.12rem; font-weight: 600;
+  color: var(--ink); margin-bottom: 5px;
+}
+.mode-row p { font-size: 0.93rem; color: var(--ink-secondary); line-height: 1.6; }
+.mode-row-bonus .mode-index { color: var(--accent); font-weight: 600; }
+.bonus-tag {
+  display: inline-block; font-family: var(--font-sans); font-size: 0.72rem; font-weight: 600;
+  color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border);
+  padding: 1px 7px; border-radius: 4px; margin-left: 8px; vertical-align: middle;
+}
+
+.video-shell {
+  max-width: 900px; margin: 0 auto;
+  background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md); padding: 8px;
+  box-shadow: var(--shadow-sheet);
+}
+.video-shell video {
+  width: 100%; display: block; aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm); background: #14181f;
+}
+
+.steps-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px;
+}
+.step-item {
+  padding-top: 20px;
+  border-top: 2px solid var(--ink);
+}
+.step-label {
+  font-size: 0.82rem; font-weight: 600; color: var(--accent); margin-bottom: 10px;
+  display: block;
+}
+.step-item h3 {
+  font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600;
+  color: var(--ink); margin-bottom: 8px;
+}
+.step-item p { font-size: 0.95rem; color: var(--ink-secondary); line-height: 1.65; }
+
+.price-box {
+  display: grid; grid-template-columns: 1.2fr 0.8fr;
+  border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+  background: var(--surface); overflow: hidden;
+  box-shadow: var(--shadow-sheet);
+}
+.price-left { padding: 44px; }
+.price-left h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3vw, 2.3rem);
+  font-weight: 700; line-height: 1.18; letter-spacing: -0.02em;
+  color: var(--ink); margin-bottom: 12px;
+}
+.price-desc { color: var(--ink-secondary); font-size: 0.98rem; margin-bottom: 26px; max-width: 520px; }
+.include-list { list-style: none; display: grid; gap: 13px; font-size: 0.95rem; color: var(--ink); }
+.include-list li { display: flex; align-items: flex-start; gap: 12px; line-height: 1.5; }
+.include-list li::before {
+  content: ""; flex-shrink: 0; width: 18px; height: 18px; margin-top: 3px; border-radius: 4px;
+  background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23174e3e' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 12px no-repeat;
+  border: 1px solid var(--accent-border);
+}
+.price-right {
+  background: var(--bg);
+  border-left: 1px solid var(--border);
+  padding: 44px 36px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.price-badge {
+  display: inline-block; align-self: flex-start;
+  font-size: 0.78rem; font-weight: 600; color: var(--accent);
+  background: var(--accent-soft); border: 1px solid var(--accent-border);
+  padding: 3px 10px; border-radius: 4px; margin-bottom: 16px;
+}
+.price-label { font-size: 0.86rem; font-weight: 500; color: var(--ink-muted); }
+.price-value {
+  font-family: var(--font-serif); font-size: 2.8rem; font-weight: 700;
+  color: var(--ink); letter-spacing: -0.03em; line-height: 1.1; margin: 6px 0 8px;
+}
+.price-note { font-size: 0.88rem; color: var(--ink-secondary); margin-bottom: 24px; }
+.copy-wa-btn {
+  margin-top: 10px; width: 100%; min-height: 44px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--surface); border: 1px solid var(--border-strong);
+  color: var(--ink-secondary); font-family: inherit; font-size: 0.85rem; font-weight: 500;
+  padding: 9px 14px; border-radius: var(--radius-sm); cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.copy-wa-btn:hover { background: var(--surface-subtle); border-color: var(--ink-muted); color: var(--ink); }
+.copy-wa-btn .icon { width: 15px; height: 15px; }
+.price-footnote { font-size: 0.8rem; color: var(--ink-muted); margin-top: 14px; line-height: 1.5; }
+
+.faq-container { max-width: 780px; }
+.faq-list { border-top: 1px solid var(--border-strong); }
+.faq-item { border-bottom: 1px solid var(--border); }
+.faq-item summary {
+  font-family: var(--font-serif); font-weight: 600; font-size: 1.08rem;
+  color: var(--ink); cursor: pointer; list-style: none;
+  padding: 22px 0; display: flex; justify-content: space-between; align-items: center; gap: 20px;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: "+"; flex-shrink: 0; font-family: var(--font-sans);
+  font-size: 1.35rem; font-weight: 400; color: var(--ink-muted);
+  line-height: 1; transition: transform 0.2s ease, color 0.2s ease;
+}
+.faq-item[open] summary::after { content: "−"; color: var(--accent); }
+.faq-item summary:hover { color: var(--accent); }
+.faq-item p {
+  padding: 0 36px 22px 0; font-size: 0.95rem;
+  color: var(--ink-secondary); line-height: 1.68;
+}
+
+.footer { padding: 32px 0; background: var(--bg); }
+.footer-inner {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+  font-size: 0.86rem; color: var(--ink-muted);
+}
+
+.wa-float {
+  position: fixed; right: 22px; bottom: 52px; z-index: 90;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 18px; border-radius: 999px;
+  background: var(--accent); color: #fff;
+  font-weight: 600; font-size: 0.88rem; text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 24px rgba(20, 24, 31, 0.18);
+  transition: background-color 0.18s ease;
+}
+.wa-float:hover { background: var(--accent-hover); }
+.wa-float .icon { width: 17px; height: 17px; }
+
+.js-anim .anim {
+  opacity: 0; transform: translateY(14px);
+  transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+  transition-delay: var(--delay, 0ms);
+}
+.js-anim .anim-visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 960px) {
+  .hero-grid, .price-box { grid-template-columns: 1fr; }
+  .price-right { border-left: none; border-top: 1px solid var(--border); padding: 32px 28px; }
+  .spec-grid { grid-template-columns: 1fr 1fr; }
+  .spec-item-wide { grid-column: span 2; }
+  .spec-item { border-right: 1px solid var(--border) !important; border-bottom: 1px solid var(--border) !important; }
+  .spec-item:nth-child(1),
+  .spec-item:nth-child(3),
+  .spec-item:nth-child(5) { border-right: none !important; }
+  .spec-item:last-child { grid-column: span 2; border-bottom: none !important; }
+  .modes-list { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: 1fr; gap: 28px; }
+  .menu-toggle { display: inline-flex; }
+  .nav-links {
+    display: none; position: absolute; top: 100%; left: -4.2%; right: -4.2%;
+    flex-direction: column; align-items: stretch; gap: 2px;
+    padding: 12px 4.2% 16px; background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 12px 24px rgba(20, 24, 31, 0.08);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: 11px 12px; }
+}
+@media (max-width: 640px) {
+  .hero { padding: 48px 0 44px; }
+  .section { padding: 56px 0; }
+  .spec-grid { grid-template-columns: 1fr; }
+  .spec-item-wide, .spec-item:last-child { grid-column: auto; }
+  .spec-item { border-right: none !important; border-bottom: 1px solid var(--border) !important; padding: 24px 22px; }
+  .spec-item:last-child { border-bottom: none !important; }
+  .price-left { padding: 28px 22px; }
+  .price-right { padding: 28px 22px; }
+  .nav-actions .btn-primary { display: none; }
+  .hero-cta .btn { width: 100%; }
+  .wa-float .wa-label { display: none; }
+  .wa-float { padding: 14px; }
+  code { white-space: normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js-anim .anim { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .compat-track { animation: none !important; flex-wrap: wrap; width: auto; justify-content: center; }
+  .compat-group[aria-hidden="true"] { display: none; }
+}
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-target" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+  </svg>
+
+  <a href="#top" class="skip-link">Lewati ke konten</a>
+
+  <header class="nav-wrap">
+    <nav class="container nav" aria-label="Navigasi utama">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-target"/></svg></span>
+        <span>Job Hunter Indonesia</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="#kelebihan">Kelebihan</a>
+        <a href="#fitur">Fitur</a>
+        <a href="#cara-pakai">Alur Pakai</a>
+        <a href="#harga">Harga</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="nav-actions">
+        <a href="#harga" class="btn btn-sm btn-primary">Beli Sekarang</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="nav-links">
+          <svg class="icon"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="kicker">AI Skill Pack, Tanpa Setup</span>
+          <h1>Asisten Cari Kerja AI yang Langsung Siap Dipakai</h1>
+          <p class="hero-sub">
+            Tanpa install Node.js, tanpa coding. Semua hasil <strong>dikunci ke fakta CV asli kamu</strong> supaya AI tidak mengarang pengalaman. Tinggal taruh satu folder ke AI pilihanmu, lalu pakai untuk menilai lowongan Indonesia, Asia Tenggara, sampai remote luar negeri.
+          </p>
+          <div class="hero-cta">
+            <a href="#harga" class="btn btn-primary btn-lg">Beli Skill Pack</a>
+            <a href="#demo-video" class="btn btn-secondary btn-lg"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg> Lihat Demo</a>
+          </div>
+          <div class="trust-row">
+            <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Mengacu ke CV asli</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Tanpa instalasi teknis</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Bahasa Indonesia &amp; Inggris</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="dossier" aria-label="Contoh lembar evaluasi lowongan">
+            <div class="dossier-head">
+              <span class="dossier-label">Lembar Evaluasi Lowongan</span>
+              <span class="dossier-status">Prioritas Lamar</span>
+            </div>
+            <div class="dossier-body">
+              <div class="prompt-quote">
+                <span>Permintaan pengguna</span>
+                Ini CV saya. Evaluasi lowongan ini dan buatkan tabel Top 10 yang paling cocok.
+              </div>
+              <div class="eval-block">
+                <div class="eval-score-row">
+                  <strong>4.5 / 5.0</strong>
+                  <span>Kecocokan tinggi</span>
+                </div>
+                <div class="score-bar" aria-hidden="true"><span></span></div>
+                <p class="eval-text">
+                  Pengalaman dan SOP cocok dengan syarat utama. Tidak ada skill tambahan yang dikarang, tapi ada <strong>1 kekurangan syarat</strong> yang perlu kamu jelaskan di Cover Letter.
+                </p>
+                <div class="eval-outputs">
+                  <span>CV (ID &amp; EN)</span>
+                  <span>Cover Letter</span>
+                  <span>Pesan LinkedIn</span>
+                </div>
+              </div>
+            </div>
+            <div class="dossier-foot">
+              <div><strong>7 Skill</strong><span>Siap digunakan</span></div>
+              <div><strong>Generate file</strong><span>Untuk kebutuhan lowonganmu</span></div>
+              <div><strong>Drop &amp; Go</strong><span>Tinggal diminta aktifkan dan siap pakai</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="compat-strip" aria-label="Kompatibilitas">
+      <div class="container compat-inner">
+        <span class="compat-label">Kompatibel dengan</span>
+        <div class="compat-marquee">
+          <div class="compat-track">
+            <div class="compat-group">
+              <span class="compat-item">
+                <img class="compat-logo" src="logo/Google-Antigravity-Icon-Full-Color.png" alt="Logo Antigravity" />
+                Antigravity
+              </span>
+              <span class="compat-item">
+                <img class="compat-logo" src="logo/Claude_AI_symbol.svg" alt="Logo Claude Code" />
+                Claude Code
+              </span>
+              <span class="compat-item">
+                <img class="compat-logo" src="logo/ChatGPT-Logo.svg.webp" alt="Logo ChatGPT" />
+                ChatGPT
+              </span>
+              <span class="compat-item">
+                <img class="compat-logo" src="logo/opencode-avatar-dark-1024.png" alt="Logo Open Code" />
+                Open Code
+              </span>
+              <span class="compat-item">
+                <img class="compat-logo" src="logo/Google-Antigravity-Icon-Full-Color.png" alt="" aria-hidden="true" />
+                Antigravity
+              </span>
+              <span class="compat-item">
+                <img class="compat-logo" src="logo/Claude_AI_symbol.svg" alt="" aria-hidden="true" />
+                Claude Code
+              </span>
+              <span class="compat-item">
+                <img class="compat-logo" src="logo/ChatGPT-Logo.svg.webp" alt="" aria-hidden="true" />
+                ChatGPT
+              </span>
+              <span class="compat-item">
+                <img class="compat-logo" src="logo/opencode-avatar-dark-1024.png" alt="" aria-hidden="true" />
+                Open Code
+              </span>
+            </div>
+            <div class="compat-group" aria-hidden="true">
+              <span class="compat-item">
+                <img class="compat-logo" src="logo/Google-Antigravity-Icon-Full-Color.png" alt="" />
+                Antigravity
+              </span>
+              <span class="compat-item">
+                <img class="compat-logo" src="logo/Claude_AI_symbol.svg" alt="" />
+                Claude Code
+              </span>
+              <span class="compat-item">
+                <img class="compat-logo" src="logo/ChatGPT-Logo.svg.webp" alt="" />
+                ChatGPT
+              </span>
+              <span class="compat-item">
+                <img class="compat-logo" src="logo/opencode-avatar-dark-1024.png" alt="" />
+                Open Code
+              </span>
+              <span class="compat-item">
+                <img class="compat-logo" src="logo/Google-Antigravity-Icon-Full-Color.png" alt="" />
+                Antigravity
+              </span>
+              <span class="compat-item">
+                <img class="compat-logo" src="logo/Claude_AI_symbol.svg" alt="" />
+                Claude Code
+              </span>
+              <span class="compat-item">
+                <img class="compat-logo" src="logo/ChatGPT-Logo.svg.webp" alt="" />
+                ChatGPT
+              </span>
+              <span class="compat-item">
+                <img class="compat-logo" src="logo/opencode-avatar-dark-1024.png" alt="" />
+                Open Code
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kelebihan" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Bedanya Apa</span>
+          <h2>Satu sistem kerja yang mengunci AI ke fakta CV kamu</h2>
+          <p>Supaya hasilnya bisa langsung dipakai melamar tanpa harus cek ulang skill karangan atau oprek pengaturan teknis.</p>
+        </div>
+
+        <div class="spec-grid">
+          <article class="spec-item spec-item-wide">
+            <h3>Aturan Anti-Fabrikasi</h3>
+            <p>
+              AI dilarang <strong>menambah angka, skill, sertifikasi, atau menaikkan jabatan</strong> yang tidak ada di CV asli. Syarat lowongan yang belum terpenuhi akan ditandai apa adanya sebagai <em>Gap</em>, lengkap dengan saran cara menjelaskannya.
+            </p>
+          </article>
+
+          <article class="spec-item">
+            <h3>Gampang Digunakan</h3>
+            <p>
+              Tinggal drag and drop file yang sudah kamu beli ke AI yang kamu gunakan, dan skill-nya ready to go.
+            </p>
+          </article>
+
+          <article class="spec-item">
+            <h3>Lokal &amp; Luar Negeri</h3>
+            <p>
+              Cocok untuk lowongan Indonesia, Asia Tenggara (SG, MY, TH, PH, VN), dan remote global. Sudah mencakup deteksi syarat bahasa asing, beda zona waktu, serta tanda lowongan spam.
+            </p>
+          </article>
+
+          <article class="spec-item">
+            <h3>Generate CV dan Cover Letter</h3>
+            <p>
+              Dapat generate CV maupun Cover Letter yang sesuai dengan requirement lowongan kerja berdasarkan CV yang kamu berikan.
+            </p>
+          </article>
+
+          <article class="spec-item">
+            <h3>Privasi Kamu Terjaga</h3>
+            <p>
+              File CV tidak dikirim ke server lain. Skill ini hanya membantu analisis dan membuat draf. Kamu sendiri yang memutuskan lowongan mana yang jadi dikirim.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="fitur" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">7 Mode Otomatis</span>
+          <h2>Isi alur kerja di dalam paket ini</h2>
+          <p>Tulis saja permintaan dengan bahasa biasa. Asisten akan memilih mode yang sesuai.</p>
+        </div>
+
+        <div class="modes-list">
+          <div class="mode-row">
+            <span class="mode-index">1</span>
+            <div>
+              <h3>Onboarding Cepat</h3>
+              <p>Kirim CV sekali, lalu jawab 4 pertanyaan singkat soal posisi, lokasi, target gaji (IDR/USD), dan batasan kerja.</p>
+            </div>
+          </div>
+          <div class="mode-row">
+            <span class="mode-index">2</span>
+            <div>
+              <h3>Evaluasi Lowongan (Skor 1–5)</h3>
+              <p>Hitung kecocokan berbobot, rangkum kelebihan dan kekurangan, deteksi magang terselubung, serta cek tanda lowongan spam.</p>
+            </div>
+          </div>
+          <div class="mode-row">
+            <span class="mode-index">3</span>
+            <div>
+              <h3>Tabel Perbandingan Top N</h3>
+              <p>Bandingkan banyak lowongan dalam satu tabel: skor, kelebihan, gap, dan urutan prioritas lamar.</p>
+            </div>
+          </div>
+          <div class="mode-row">
+            <span class="mode-index">4</span>
+            <div>
+              <h3>Penyesuaian CV (ID &amp; EN)</h3>
+              <p>Rapikan kalimat dan tonjolkan pengalaman relevan tanpa mengarang fakta. Tersedia versi bahasa Indonesia dan Inggris siap cetak PDF.</p>
+            </div>
+          </div>
+          <div class="mode-row">
+            <span class="mode-index">5</span>
+            <div>
+              <h3>Cover Letter &amp; Pesan HR</h3>
+              <p>Surat lamaran 1 halaman A4, email formal, dan pesan singkat LinkedIn di bawah 300 karakter.</p>
+            </div>
+          </div>
+          <div class="mode-row">
+            <span class="mode-index">6</span>
+            <div>
+              <h3>Interview &amp; Negosiasi Gaji</h3>
+              <p>Daftar pertanyaan dari gap CV, kerangka jawaban STAR+R, plus contoh skrip negosiasi gaji IDR/bulan maupun USD/jam.</p>
+            </div>
+          </div>
+          <div class="mode-row">
+            <span class="mode-index">7</span>
+            <div>
+              <h3>Pelacak Lamaran</h3>
+              <p>Format tabel Markdown atau CSV untuk memantau status lamaran. Bisa disalin ke Excel, Google Sheets, atau Notion.</p>
+            </div>
+          </div>
+          <div class="mode-row mode-row-bonus">
+            <span class="mode-index">+</span>
+            <div>
+              <h3>Prompt Pencarian ID, SEA &amp; Global <span class="bonus-tag">Bonus</span></h3>
+              <p>Kumpulan query pencarian, kata kunci Boolean LinkedIn, filter tanggal/remote, dan daftar portal kerja tepercaya.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo-video" class="section section-alt">
+      <div class="container">
+        <div class="section-head center">
+          <span class="section-tag">Preview Singkat</span>
+          <h2>Lihat cara pakainya</h2>
+          <p>Mulai dari ekstrak file ZIP sampai CV dan Cover Letter siap cetak PDF.</p>
+        </div>
+
+        <div class="video-shell">
+          <video controls autoplay muted loop playsinline preload="auto" poster="assets/cwave-poster.png">
+            <source src="assets/cwave-intro.mp4" type="video/mp4" />
+            Browser kamu tidak mendukung pemutaran video HTML5.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <section id="cara-pakai" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Alur Pakai</span>
+          <h2>Cukup 3 langkah untuk mulai</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-item">
+            <span class="step-label">Langkah 1</span>
+            <h3>Drag &amp; Drop File</h3>
+            <p>Langsung drag and drop file yang sudah dibeli ke chat prompt AI yang kamu gunakan.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-label">Langkah 2</span>
+            <h3>Instalasi File ke AI</h3>
+            <p>Panggil skill tersebut dengan prompt <code>Aktifkan skill job hunter</code>.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-label">Langkah 3</span>
+            <h3>Siap Digunakan</h3>
+            <p>Drop CV kamu dan minta <em>&ldquo;buatkan Top 10 lowongan kerja yang cocok dengan CV saya&rdquo;</em>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="harga" class="section section-alt">
+      <div class="container">
+        <div class="price-box">
+          <div class="price-left">
+            <span class="section-tag">Sekali Bayar</span>
+            <h2>Job Hunter Indonesia<br />AI Skill Pack</h2>
+            <p class="price-desc">File lengkap untuk mempercepat evaluasi lowongan dan penulisan dokumen lamaran, tanpa biaya langganan bulanan.</p>
+            <ul class="include-list">
+              <li><span>Generate up to 30 link pekerjaan yang cocok dengan CV kamu</span></li>
+              <li><span>Dapat menyesuaikan CV kamu dengan requirement pekerjaan yang ingin dilamar</span></li>
+              <li><span>Mampu generate Cover Letter untuk lowongan kerja yang dituju</span></li>
+              <li><span>Memberikan skor kecocokan requirement lowongan kerja</span></li>
+              <li><span>User friendly, tinggal drag and drop file yang sudah dibeli dan siap digunakan</span></li>
+            </ul>
+          </div>
+          <div class="price-right">
+            <span class="price-badge">Harga Peluncuran</span>
+            <div class="price-label">Sekali Beli, Tanpa Langganan</div>
+            <div class="price-value">Rp 99.000</div>
+            <div class="price-note">File bisa langsung diunduh dan disimpan selamanya</div>
+            <a href="https://wa.me/6282289801103?text=Halo%2C%20saya%20mau%20pesan%20Job%20Hunter%20Indonesia%20AI%20Skill%20Pack.%20Mohon%20info%20pembayarannya%20ya!" rel="noopener noreferrer" class="btn btn-primary btn-block btn-lg" id="checkout-btn">
+              <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> Pesan via WhatsApp
+            </a>
+            <button type="button" class="copy-wa-btn" id="copy-wa-btn">
+              <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span class="copy-label">Salin Nomor WA: 0822-8980-1103</span>
+            </button>
+            <p class="price-footnote">Terhubung langsung ke WhatsApp untuk info pembayaran &amp; pengiriman file.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container faq-container">
+        <div class="section-head">
+          <span class="section-tag">FAQ</span>
+          <h2>Tanya jawab singkat</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Apakah saya harus bisa coding atau install aplikasi khusus?</summary>
+            <p>Tidak perlu. Skill ini tinggal drag and drop ke AI yang kamu gunakan dan siap untuk anda pakai.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Bisa dipakai di ChatGPT biasa atau harus pakai AI IDE?</summary>
+            <p>Bisa banget, bahkan kamu bisa pakai di semua AI yang kamu ingin gunakan dengan hanya drag and drop skill-nya ke conversation AI kamu.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Apakah AI akan mengarang pengalaman atau skill di CV saya?</summary>
+            <p>Di dalam paket ada aturan Anti-Fabrikasi yang melarang AI menambah angka, tools, sertifikasi, atau menaikkan jabatan asli. Syarat yang belum ada akan ditulis jujur sebagai <em>Gap</em>. Meski begitu, tetap baca ulang dokumen sebelum dikirim.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Apakah mencakup lowongan luar negeri juga?</summary>
+            <p>Ya. Sudah ada panduan evaluasi, prompt pencarian, skrip negosiasi gaji (IDR/bulan maupun USD/jam), serta pengecekan syarat bahasa asing dan zona waktu untuk lowongan Indonesia, Asia Tenggara, dan remote global.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Apakah skill ini otomatis melamar atau mengirim email sendiri?</summary>
+            <p>Tidak. Fokus skill ini untuk menganalisa CV anda dengan requirement yang sedang dibuka di berbagai platform pekerjaan seperti LinkedIn, Jobstreet, Glints, dan lainnya, serta membantu anda dalam mengembangkan CV juga membuat Cover Letter.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-target"/></svg></span>
+        <span>Job Hunter Indonesia</span>
+      </div>
+      <p>© 2026 Job Hunter Indonesia.</p>
+    </div>
+  </footer>
+
+  <a
+    href="https://wa.me/6282289801103?text=Halo%2C%20saya%20mau%20tanya%20tentang%20Job%20Hunter%20Indonesia%20AI%20Skill%20Pack"
+    rel="noopener noreferrer"
+    class="wa-float"
+    aria-label="Chat via WhatsApp"
+  >
+    <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span class="wa-label">Tanya via WA</span>
+  </a>
+
+  <script>
+(function () {
+  const toggle = document.getElementById("menu-toggle");
+  const links = document.getElementById("nav-links");
+  if (!toggle || !links) return;
+  const close = () => {
+    links.classList.remove("open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Buka menu");
+  };
+  toggle.addEventListener("click", () => {
+    const open = links.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+  });
+  links.querySelectorAll("a").forEach((a) => a.addEventListener("click", close));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".nav")) close(); });
+})();
+
+const faqItems = document.querySelectorAll(".faq-item");
+faqItems.forEach((item) => {
+  item.addEventListener("toggle", () => {
+    if (item.open) {
+      faqItems.forEach((other) => {
+        if (other !== item) other.open = false;
+      });
+    }
+  });
+});
+
+(function () {
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReduced) return;
+
+  document.body.classList.add("js-anim");
+
+  const animTargets = [
+    { sel: ".hero-copy > *", stagger: 60 },
+    { sel: ".hero-visual", stagger: 0 },
+    { sel: ".spec-item", stagger: 50 },
+    { sel: ".mode-row", stagger: 40 },
+    { sel: ".video-shell", stagger: 0 },
+    { sel: ".step-item", stagger: 70 },
+    { sel: ".price-box", stagger: 0 },
+    { sel: ".faq-item", stagger: 40 },
+  ];
+
+  const observed = [];
+  animTargets.forEach(({ sel, stagger }) => {
+    document.querySelectorAll(sel).forEach((el, idx) => {
+      el.classList.add("anim");
+      if (stagger > 0) el.style.setProperty("--delay", `${Math.min(idx * stagger, 280)}ms`);
+      observed.push(el);
+    });
+  });
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("anim-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.05, rootMargin: "0px 0px -10px 0px" }
+  );
+  observed.forEach((el) => io.observe(el));
+
+  requestAnimationFrame(() => {
+    observed.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.96 && r.bottom > 0) {
+        el.classList.add("anim-visible");
+        io.unobserve(el);
+      }
+    });
+  });
+})();
+
+const copyWaBtn = document.getElementById("copy-wa-btn");
+if (copyWaBtn) {
+  const label = copyWaBtn.querySelector(".copy-label");
+  copyWaBtn.addEventListener("click", async () => {
+    const number = "082289801103";
+    try {
+      await navigator.clipboard.writeText(number);
+      label.textContent = "Tersalin: 0822-8980-1103";
+    } catch {
+      label.textContent = "Nomor WA: 0822-8980-1103";
+    }
+    setTimeout(() => {
+      label.textContent = "Salin Nomor WA: 0822-8980-1103";
+    }, 2400);
+  });
+}
+  </script>
+</body>
+</html>
